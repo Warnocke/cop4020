@@ -64,6 +64,14 @@ public final class Parser {
         }
         var name = tokens.get(0).literal();
         tokens.match(Token.Type.IDENTIFIER);
+        Optional<String> type = Optional.empty();
+        if (tokens.match(":")) {
+            if (!tokens.peek(Token.Type.IDENTIFIER)) {
+                throw new ParseException("Expected type identifier after ':'.", tokens.getNext());
+            }
+            type = Optional.of(tokens.get(0).literal());
+            tokens.match(Token.Type.IDENTIFIER);
+        }
         Optional<Ast.Expr> value = Optional.empty();
         if (tokens.match("=")) {
             value = Optional.of(parseExpr());
@@ -71,7 +79,7 @@ public final class Parser {
         if (!tokens.match(";")) {
             throw new ParseException("Expected ';' after let statement.", tokens.getNext());
         }
-        return new Ast.Stmt.Let(name, value);
+        return new Ast.Stmt.Let(name, type, value);
     }
 
     private Ast.Stmt parseDefStmt() throws ParseException {
@@ -85,19 +93,46 @@ public final class Parser {
             throw new ParseException("Expected '(' after function name.", tokens.getNext());
         }
         var params = new ArrayList<String>();
+        var paramTypes = new ArrayList<Optional<String>>();
         if (tokens.peek(Token.Type.IDENTIFIER)) {
             params.add(tokens.get(0).literal());
             tokens.match(Token.Type.IDENTIFIER);
+            if (tokens.match(":")) {
+                if (!tokens.peek(Token.Type.IDENTIFIER)) {
+                    throw new ParseException("Expected type identifier after ':'.", tokens.getNext());
+                }
+                paramTypes.add(Optional.of(tokens.get(0).literal()));
+                tokens.match(Token.Type.IDENTIFIER);
+            } else {
+                paramTypes.add(Optional.empty());
+            }
             while (tokens.match(",")) {
                 if (!tokens.peek(Token.Type.IDENTIFIER)) {
                     throw new ParseException("Expected identifier after ','.", tokens.getNext());
                 }
                 params.add(tokens.get(0).literal());
                 tokens.match(Token.Type.IDENTIFIER);
+                if (tokens.match(":")) {
+                    if (!tokens.peek(Token.Type.IDENTIFIER)) {
+                        throw new ParseException("Expected type identifier after ':'.", tokens.getNext());
+                    }
+                    paramTypes.add(Optional.of(tokens.get(0).literal()));
+                    tokens.match(Token.Type.IDENTIFIER);
+                } else {
+                    paramTypes.add(Optional.empty());
+                }
             }
         }
         if (!tokens.match(")")) {
             throw new ParseException("Expected ')' after parameters.", tokens.getNext());
+        }
+        Optional<String> returnType = Optional.empty();
+        if (tokens.match(":")) {
+            if (!tokens.peek(Token.Type.IDENTIFIER)) {
+                throw new ParseException("Expected return type identifier after ':'.", tokens.getNext());
+            }
+            returnType = Optional.of(tokens.get(0).literal());
+            tokens.match(Token.Type.IDENTIFIER);
         }
         if (!tokens.match("DO")) {
             throw new ParseException("Expected 'DO' in def statement.", tokens.getNext());
@@ -108,7 +143,7 @@ public final class Parser {
             body.add(parseStmt());
         }
         tokens.match("END");
-        return new Ast.Stmt.Def(name, params, body);
+        return new Ast.Stmt.Def(name, params, paramTypes, returnType, body);
     }
 
     private Ast.Stmt parseIfStmt() throws ParseException {

@@ -292,7 +292,7 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                 java.math.BigDecimal r = requireType(rightVal, java.math.BigDecimal.class)
                         .orElseThrow(() -> new EvaluateException("/ requires same-type right operand", ast.right()));
                 if (r.compareTo(java.math.BigDecimal.ZERO) == 0)
-                    throw new EvaluateException("Division by zero", ast);
+                    throw new EvaluateException("Division by zero", ast.right());
                 yield new RuntimeValue.Primitive(l.divide(r, 0, java.math.RoundingMode.HALF_EVEN));
             }
             case "==" -> new RuntimeValue.Primitive(java.util.Objects.equals(
@@ -372,7 +372,7 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                 .orElseThrow(() -> new EvaluateException("Method call requires an object receiver", ast));
 
         RuntimeValue.Function function = requireType(
-                object.scope().resolve(ast.name())
+                resolveProperty(object, ast.name())
                         .orElseThrow(() -> new EvaluateException("Undefined method: " + ast.name(), ast)),
                 RuntimeValue.Function.class
         ).orElseThrow(() -> new EvaluateException(ast.name() + " is not a function", ast));
@@ -415,7 +415,7 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                     }
                 }
 
-                Scope definingScope = objectScope;
+                Scope definingScope = previous;
 
                 RuntimeValue.Function function = new RuntimeValue.Function(method.name(), arguments -> {
                     // arguments[0] is the receiver (this), rest are actual args
@@ -496,7 +496,7 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                 throw new EvaluateException("sqrt requires a non-negative argument");
             }
             double result = Math.sqrt(val.doubleValue());
-            return new RuntimeValue.Primitive(new java.math.BigDecimal(result));
+            return new RuntimeValue.Primitive(java.math.BigDecimal.valueOf(result).stripTrailingZeros());
         }
 
         public static RuntimeValue range(List<RuntimeValue> arguments) throws EvaluateException {
@@ -507,6 +507,9 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                     .orElseThrow(() -> new EvaluateException("range requires Integer arguments"));
             java.math.BigInteger to = requireType(arguments.get(1), java.math.BigInteger.class)
                     .orElseThrow(() -> new EvaluateException("range requires Integer arguments"));
+            if (from.compareTo(to) >= 0) {
+                throw new EvaluateException("range requires from < to");
+            }
             var list = new java.util.ArrayList<RuntimeValue>();
             for (java.math.BigInteger i = from; i.compareTo(to) < 0; i = i.add(java.math.BigInteger.ONE)) {
                 list.add(new RuntimeValue.Primitive(i));
@@ -535,9 +538,8 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
             throw new EvaluateException("sqrt requires a non-negative argument", null);
         }
 
-        // Use double sqrt then convert back — matches expected precision behavior
         double result = Math.sqrt(val.doubleValue());
-        return new RuntimeValue.Primitive(new java.math.BigDecimal(result));
+        return new RuntimeValue.Primitive(java.math.BigDecimal.valueOf(result).stripTrailingZeros());
     }
 
     public static RuntimeValue range(List<RuntimeValue> arguments) throws EvaluateException {
@@ -548,7 +550,9 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                 .orElseThrow(() -> new EvaluateException("range requires Integer arguments", null));
         java.math.BigInteger to = requireType(arguments.get(1), java.math.BigInteger.class)
                 .orElseThrow(() -> new EvaluateException("range requires Integer arguments", null));
-
+        if (from.compareTo(to) >= 0) {
+            throw new EvaluateException("range requires from < to", null);
+        }
         var list = new java.util.ArrayList<RuntimeValue>();
         for (java.math.BigInteger i = from; i.compareTo(to) < 0; i = i.add(java.math.BigInteger.ONE)) {
             list.add(new RuntimeValue.Primitive(i));

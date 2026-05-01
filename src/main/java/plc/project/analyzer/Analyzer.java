@@ -33,18 +33,15 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
 
     @Override
     public Type visit(Ast.Stmt.Let ast) throws AnalyzeException {
-        // Visit value once up front if present
         Optional<Type> valueTypeOpt = Optional.empty();
         if (ast.value().isPresent()) {
             valueTypeOpt = Optional.of(visit(ast.value().get()));
         }
-        // Determine variable type: annotation > value type > Dynamic
         Type varType;
         if (ast.type().isPresent()) {
             var typeName = ast.type().get();
             varType = Optional.ofNullable(Environment.TYPES.get(typeName))
                 .orElseThrow(() -> new AnalyzeException("Unknown type: " + typeName, ast));
-            // If value also present, it must be a subtype of the declared type
             if (valueTypeOpt.isPresent() && !TypeHooks.isSubtypeOf(valueTypeOpt.get(), varType)) {
                 throw new AnalyzeException("Value type " + valueTypeOpt.get() + " is not a subtype of " + varType, ast);
             }
@@ -53,13 +50,11 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
         } else {
             varType = Type.DYNAMIC;
         }
-        // Declare in scope (throws if already defined)
         try {
             context.scope().declare(ast.name(), varType);
         } catch (IllegalStateException e) {
             throw new AnalyzeException("Variable '" + ast.name() + "' is already defined.", ast);
         }
-        // Track initialization: no value means uninitialized
         if (ast.value().isEmpty()) {
             context.uninitialized().add(ast.name());
         }
@@ -68,7 +63,6 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
 
     @Override
     public Type visit(Ast.Stmt.Def ast) throws AnalyzeException {
-        // Resolve parameter types
         var paramTypes = new ArrayList<Type>();
         for (int i = 0; i < ast.parameters().size(); i++) {
             var typeOpt = ast.parameterTypes().get(i);
@@ -80,7 +74,6 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
                 paramTypes.add(Type.DYNAMIC);
             }
         }
-        // Resolve return type
         Type returnType;
         if (ast.returnType().isPresent()) {
             var typeName = ast.returnType().get();
@@ -89,24 +82,25 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
         } else {
             returnType = Type.DYNAMIC;
         }
-        // Declare in current scope before body analysis to allow recursion
         var funcType = new Type.Function(paramTypes, returnType);
         try {
             context.scope().declare(ast.name(), funcType);
         } catch (IllegalStateException e) {
             throw new AnalyzeException("Function '" + ast.name() + "' is already defined.", ast);
         }
-        // Build body context: child scope, function set, empty uninitialized, returns=false
         var bodyScope = new Scope(context.scope());
         var bodyCtx = new Context(bodyScope, Optional.of(funcType), new HashSet<>(), false);
         for (int i = 0; i < ast.parameters().size(); i++) {
-            bodyCtx.scope().declare(ast.parameters().get(i), paramTypes.get(i));
+            try {
+                bodyCtx.scope().declare(ast.parameters().get(i), paramTypes.get(i));
+            } catch (IllegalStateException e) {
+                throw new AnalyzeException("Duplicate parameter name: " + ast.parameters().get(i), ast);
+            }
         }
         var savedCtx = context;
         context = bodyCtx;
         for (var stmt : ast.body()) visit(stmt);
         context = savedCtx;
-        // Non-Nil, non-Dynamic return type requires all paths to return
         if (!returnType.equals(Type.DYNAMIC) && !returnType.equals(Type.NIL) && !bodyCtx.returns()) {
             throw new AnalyzeException("Function '" + ast.name() + "' does not return on all paths.", ast);
         }
@@ -316,7 +310,7 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
         if (!(methodType instanceof Type.Function func)) {
             throw new AnalyzeException("'" + ast.name() + "' is not a method.", ast);
         }
-        // Note: method Type.Function has no receiver parameter in the Analyzer
+
         if (ast.arguments().size() != func.parameters().size()) {
             throw new AnalyzeException("Wrong argument count for method '" + ast.name() + "'.", ast);
         }
@@ -334,7 +328,7 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
         var objScope = new Scope(null);
         var objType = new Type.ObjectType(ast.name(), objScope);
 
-        // Fields: LET-like, but uninitialized not tracked per spec limitation
+
         for (var field : ast.fields()) {
             Optional<Type> valueTypeOpt = Optional.empty();
             if (field.value().isPresent()) {
@@ -360,7 +354,7 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
             }
         }
 
-        // Methods: DEF-like
+
         for (var method : ast.methods()) {
             var paramTypes = new ArrayList<Type>();
             for (int i = 0; i < method.parameters().size(); i++) {
@@ -387,9 +381,10 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
             } catch (IllegalStateException e) {
                 throw new AnalyzeException("Method '" + method.name() + "' is already defined.", method);
             }
-            // Analyze body in a child of the current context scope
+
             var bodyScope = new Scope(context.scope());
             var bodyCtx = new Context(bodyScope, Optional.of(funcType), new HashSet<>(), false);
+            bodyCtx.scope().declare("this", objType);
             for (int i = 0; i < method.parameters().size(); i++) {
                 bodyCtx.scope().declare(method.parameters().get(i), paramTypes.get(i));
             }
@@ -460,16 +455,14 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
         public static boolean isSubtypeOf(Type subtype, Type supertype) {
             if (subtype.equals(supertype)) return true;
             if (supertype.equals(Type.ANY)) return true;
-            // Dynamic is compatible with everything (gradual typing)
+
             if (subtype.equals(Type.DYNAMIC) || supertype.equals(Type.DYNAMIC)) return true;
 
             var comparables = Set.of(Type.BOOLEAN, Type.INTEGER, Type.DECIMAL, Type.CHARACTER, Type.STRING);
 
-            // Boolean/Integer/Decimal/Character/String are subtypes of Comparable
+
             if (supertype.equals(Type.COMPARABLE) && comparables.contains(subtype)) return true;
 
-            // Nil, Comparable, Iterable, ObjectType are subtypes of Equatable;
-            // Comparable subtypes are also transitively subtypes of Equatable
             if (supertype.equals(Type.EQUATABLE)) {
                 if (subtype.equals(Type.NIL) || subtype.equals(Type.COMPARABLE) ||
                     subtype.equals(Type.ITERABLE) || subtype instanceof Type.ObjectType) {
@@ -478,7 +471,6 @@ public final class Analyzer implements Ast.Visitor<Type, AnalyzeException> {
                 if (comparables.contains(subtype)) return true;
             }
 
-            // Prototypal inheritance: ObjectType is subtype of supertype if its prototype field is
             if (subtype instanceof Type.ObjectType obj) {
                 var protoOpt = obj.scope().get("prototype");
                 if (protoOpt.isPresent()) {

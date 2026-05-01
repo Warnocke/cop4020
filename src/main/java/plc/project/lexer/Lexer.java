@@ -24,7 +24,7 @@ public final class Lexer {
     public List<Token> lex() throws LexException {
         var tokens = new ArrayList<Token>();
         while (chars.has(0)) {
-            if (chars.peek("[ \\t\\n\\r]")) {
+            if (chars.peek("[ \\t\\n\\r\\x08]")) {
                 lexWhitespace();
                 chars.emit();
                 continue;
@@ -40,7 +40,7 @@ public final class Lexer {
     }
 
     private void lexWhitespace() {
-        while (chars.match("[ \\t\\n\\r]")) {}
+        while (chars.match("[ \\t\\n\\r\\x08]")) {}
     }
 
     private void lexComment() {

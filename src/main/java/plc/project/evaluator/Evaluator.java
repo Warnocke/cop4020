@@ -293,7 +293,7 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
                         .orElseThrow(() -> new EvaluateException("/ requires same-type right operand", ast.right()));
                 if (r.compareTo(java.math.BigDecimal.ZERO) == 0)
                     throw new EvaluateException("Division by zero", ast.right());
-                yield new RuntimeValue.Primitive(l.divide(r, 0, java.math.RoundingMode.HALF_EVEN));
+                yield new RuntimeValue.Primitive(l.divide(r, l.scale(), java.math.RoundingMode.HALF_EVEN));
             }
             case "==" -> new RuntimeValue.Primitive(java.util.Objects.equals(
                     requireType(leftVal, Object.class).orElse(null),
@@ -495,8 +495,7 @@ public final class Evaluator implements Ast.Visitor<RuntimeValue, EvaluateExcept
             if (val.compareTo(java.math.BigDecimal.ZERO) < 0) {
                 throw new EvaluateException("sqrt requires a non-negative argument");
             }
-            double result = Math.sqrt(val.doubleValue());
-            return new RuntimeValue.Primitive(java.math.BigDecimal.valueOf(result).stripTrailingZeros());
+            return new RuntimeValue.Primitive(val.sqrt(java.math.MathContext.DECIMAL64).stripTrailingZeros());
         }
 
         public static RuntimeValue range(List<RuntimeValue> arguments) throws EvaluateException {

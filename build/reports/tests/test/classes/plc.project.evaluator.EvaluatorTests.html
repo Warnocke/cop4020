@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">0.022s</div>
+<div class="counter">0.026s</div>
 <p>duration</p>
 </div>
 </td>
@@ -78,7 +78,7 @@
 <tr>
 <td class="success">[1] Variable, Source[statements=[Assignment[expression=Variable[name=variable], value=Literal[value=value, class=String]], Expression[expression=Function[name=log, arguments=[Variable[name=variable]]]]]], Primitive[value=value, class=String], [Primitive[value=value, class=String]]</td>
 <td class="success">testAssignmentStmt(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -102,31 +102,31 @@
 <tr>
 <td class="success">[1] Op+ Integer Addition, Binary[operator=+, left=Literal[value=1, class=BigInteger], right=Literal[value=2, class=BigInteger]], Primitive[value=3, class=BigInteger], []</td>
 <td class="success">testBinaryExpr(String, Object, Object, List)[1]</td>
-<td class="success">0.005s</td>
+<td class="success">0.003s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Op+ Decimal Addition, Binary[operator=+, left=Literal[value=1.0, class=BigDecimal], right=Literal[value=2.0, class=BigDecimal]], Primitive[value=3.0, class=BigDecimal], []</td>
 <td class="success">testBinaryExpr(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Op+ String Concatenation, Binary[operator=+, left=Literal[value=left, class=String], right=Literal[value=right, class=String]], Primitive[value=leftright, class=String], []</td>
 <td class="success">testBinaryExpr(String, Object, Object, List)[3]</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[4] Op+ Evaluation Order Left Validation Error, Binary[operator=+, left=Literal[value=false, class=Boolean], right=Function[name=log, arguments=[Literal[value=true, class=Boolean]]]], plc.project.evaluator.EvaluateException: unused, [Primitive[value=true, class=Boolean]]</td>
 <td class="success">testBinaryExpr(String, Object, Object, List)[4]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[5] Op- Evaluation Order Left Validation Error, Binary[operator=-, left=Literal[value=invalid, class=String], right=Function[name=log, arguments=[Literal[value=unevaluated, class=String]]]], plc.project.evaluator.EvaluateException: unused, []</td>
 <td class="success">testBinaryExpr(String, Object, Object, List)[5]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -156,25 +156,25 @@
 <tr>
 <td class="success">[1] Invocation, Source[statements=[Def[name=name, parameters=[], parameterTypes=[], returnType=Optional.empty, body=[Expression[expression=Function[name=log, arguments=[Literal[value=invoked, class=String]]]]]], Expression[expression=Function[name=name, arguments=[]]]]], Primitive[value=null, class=N/A], [Primitive[value=invoked, class=String]]</td>
 <td class="success">testDefStmt(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Parameter, Source[statements=[Def[name=name, parameters=[parameter], parameterTypes=[Optional.empty], returnType=Optional.empty, body=[Expression[expression=Function[name=log, arguments=[Variable[name=parameter]]]]]], Expression[expression=Function[name=name, arguments=[Literal[value=argument, class=String]]]]]], Primitive[value=null, class=N/A], [Primitive[value=argument, class=String]]</td>
 <td class="success">testDefStmt(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Return Value, Source[statements=[Def[name=name, parameters=[], parameterTypes=[], returnType=Optional.empty, body=[Return[value=Optional[Literal[value=value, class=String]]]]], Expression[expression=Function[name=name, arguments=[]]]]], Primitive[value=value, class=String], []</td>
 <td class="success">testDefStmt(String, Object, Object, List)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] sqrt, Source[statements=[Expression[expression=Function[name=sqrt, arguments=[Literal[value=4.0, class=BigDecimal]]]]]], Primitive[value=2, class=BigDecimal], []</td>
 <td class="success">testEnvironment(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -198,31 +198,31 @@
 <tr>
 <td class="success">[1] For, Source[statements=[For[name=element, expression=Function[name=list, arguments=[Literal[value=1, class=BigInteger], Literal[value=2, class=BigInteger], Literal[value=3, class=BigInteger]]], body=[Expression[expression=Function[name=log, arguments=[Variable[name=element]]]]]]]], Primitive[value=null, class=N/A], [Primitive[value=1, class=BigInteger], Primitive[value=2, class=BigInteger], Primitive[value=3, class=BigInteger]]</td>
 <td class="success">testForStmt(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Range, Source[statements=[For[name=element, expression=Function[name=range, arguments=[Literal[value=1, class=BigInteger], Literal[value=5, class=BigInteger]]], body=[Expression[expression=Function[name=log, arguments=[Variable[name=element]]]]]]]], Primitive[value=null, class=N/A], [Primitive[value=1, class=BigInteger], Primitive[value=2, class=BigInteger], Primitive[value=3, class=BigInteger], Primitive[value=4, class=BigInteger]]</td>
 <td class="success">testForStmt(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Function, Function[name=function, arguments=[]], Primitive[value=[], class=ListN], []</td>
 <td class="success">testFunctionExpr(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Argument, Function[name=function, arguments=[Literal[value=argument, class=String]]], Primitive[value=[Primitive[value=argument, class=String]], class=List12], []</td>
 <td class="success">testFunctionExpr(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Undefined, Function[name=undefined, arguments=[Function[name=log, arguments=[Literal[value=argument, class=String]]]]], plc.project.evaluator.EvaluateException: unused, []</td>
 <td class="success">testFunctionExpr(String, Object, Object, List)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -234,7 +234,7 @@
 <tr>
 <td class="success">[1] Then, Source[statements=[If[condition=Literal[value=true, class=Boolean], thenBody=[Expression[expression=Function[name=log, arguments=[Literal[value=then, class=String]]]]], elseBody=[Expression[expression=Function[name=log, arguments=[Literal[value=else, class=String]]]]]]]], Primitive[value=then, class=String], [Primitive[value=then, class=String]]</td>
 <td class="success">testIfStmt(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -258,37 +258,37 @@
 <tr>
 <td class="success">[3] Redefined, Source[statements=[Let[name=name, type=Optional.empty, value=Optional.empty], Let[name=name, type=Optional.empty, value=Optional.empty]]], plc.project.evaluator.EvaluateException: unused, []</td>
 <td class="success">testLetStmt(String, Object, Object, List)[3]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[4] Shadowed, Source[statements=[Let[name=variable, type=Optional.empty, value=Optional.empty]]], Primitive[value=null, class=N/A], []</td>
 <td class="success">testLetStmt(String, Object, Object, List)[4]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Boolean, Literal[value=true, class=Boolean], Primitive[value=true, class=Boolean], []</td>
 <td class="success">testLiteralExpr(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Integer, Literal[value=1, class=BigInteger], Primitive[value=1, class=BigInteger], []</td>
 <td class="success">testLiteralExpr(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] String, Literal[value=string, class=String], Primitive[value=string, class=String], []</td>
 <td class="success">testLiteralExpr(String, Object, Object, List)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Method, Method[receiver=Variable[name=object], name=method, arguments=[Literal[value=argument, class=String]]], Primitive[value=[Primitive[value=argument, class=String]], class=List12], []</td>
 <td class="success">testMethodExpr(String, Object, Object, List)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -316,19 +316,19 @@ END
 main();
 , Primitive[value=null, class=N/A], [Primitive[value=Hello, World!, class=String]]</td>
 <td class="success">testProgram(String, Object, Object, List)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Property, Property[receiver=Variable[name=object], name=property], Primitive[value=property, class=String], []</td>
 <td class="success">testPropertyExpr(String, Object, Object, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Prototypal Inheritance, Property[receiver=Variable[name=object], name=inherited_property], Primitive[value=inherited_property, class=String], []</td>
 <td class="success">testPropertyExpr(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -340,13 +340,13 @@ main();
 <tr>
 <td class="success">[2] Outside Function, Source[statements=[Return[value=Optional.empty]]], plc.project.evaluator.EvaluateException: unused, []</td>
 <td class="success">testReturnStmt(String, Object, Object, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Single, Source[statements=[Expression[expression=Function[name=log, arguments=[Literal[value=value, class=String]]]]]], Primitive[value=value, class=String], [Primitive[value=value, class=String]]</td>
 <td class="success">testSource(String, Object, Object, List)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -377,7 +377,7 @@ main();
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Apr 12, 2026, 6:59:01 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at May 1, 2026, 12:49:52 AM</p>
 </div>
 </div>
 </body>

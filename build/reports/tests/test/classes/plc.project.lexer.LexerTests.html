@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">0.014s</div>
+<div class="counter">0.018s</div>
 <p>duration</p>
 </div>
 </td>
@@ -84,19 +84,19 @@
 <tr>
 <td class="success">[2] Newline Escape, '\n', true</td>
 <td class="success">testCharacter(String, String, boolean)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Unterminated, 'u, false</td>
 <td class="success">testCharacter(String, String, boolean)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[4] Multiple, 'abc', false</td>
 <td class="success">testCharacter(String, String, boolean)[4]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -108,19 +108,19 @@
 <tr>
 <td class="success">[2] Text, //comment, true</td>
 <td class="success">testComment(String, String, boolean)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Decimal, 1.0, true</td>
 <td class="success">testDecimal(String, String, boolean)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Multiple Digits, 123.456, true</td>
 <td class="success">testDecimal(String, String, boolean)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -144,31 +144,31 @@
 <tr>
 <td class="success">[2] Character Multiple, 'abc', 2</td>
 <td class="success">testException(String, String, int)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] String Invalid Escape, &quot;invalid\escape&quot;, 9</td>
 <td class="success">testException(String, String, int)[3]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Alphabetic, getName, true</td>
 <td class="success">testIdentifier(String, String, boolean)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Alphanumeric, thelegend27, true</td>
 <td class="success">testIdentifier(String, String, boolean)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Leading Hyphen, -five, false</td>
 <td class="success">testIdentifier(String, String, boolean)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -186,7 +186,7 @@
 <tr>
 <td class="success">[2] Multiple Digits, 123, true</td>
 <td class="success">testInteger(String, String, boolean)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -204,19 +204,19 @@
 <tr>
 <td class="success">[1] Whitespace, first second, [Token[type=IDENTIFIER, literal=first], Token[type=IDENTIFIER, literal=second]]</td>
 <td class="success">testInteraction(String, String, List)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Identifier Leading Hyphen, -five, [Token[type=OPERATOR, literal=-], Token[type=IDENTIFIER, literal=five]]</td>
 <td class="success">testInteraction(String, String, List)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Identifier Leading Digit, 1fish2fish, [Token[type=INTEGER, literal=1], Token[type=IDENTIFIER, literal=fish2fish]]</td>
 <td class="success">testInteraction(String, String, List)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -228,7 +228,7 @@
 <tr>
 <td class="success">[5] Decimal Missing Decimal Digits, 1., [Token[type=INTEGER, literal=1], Token[type=OPERATOR, literal=.]]</td>
 <td class="success">testInteraction(String, String, List)[5]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -294,13 +294,13 @@
 <tr>
 <td class="success">[4] Invalid Escape, &quot;invalid\escape&quot;, false</td>
 <td class="success">testString(String, String, boolean)[4]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Space,  , true</td>
 <td class="success">testWhitespace(String, String, boolean)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -327,7 +327,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Apr 12, 2026, 6:59:01 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at May 1, 2026, 12:49:52 AM</p>
 </div>
 </div>
 </body>

@@ -85,7 +85,7 @@
 <td class="success">[2] Missing Value, [Token[type=IDENTIFIER, literal=object], Token[type=OPERATOR, literal=.], Token[type=IDENTIFIER, literal=property], Token[type=OPERATOR, literal==], Token[type=OPERATOR, literal=;]], plc.project.parser.ParseException: 
  - @ token Token[type=OPERATOR, literal=;]</td>
 <td class="success">testAssignmentStmt(String, Object, Object)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -127,7 +127,7 @@
 <tr>
 <td class="success">[2] Parameter, [Token[type=IDENTIFIER, literal=DEF], Token[type=IDENTIFIER, literal=name], Token[type=OPERATOR, literal=(], Token[type=IDENTIFIER, literal=parameter], Token[type=OPERATOR, literal=)], Token[type=IDENTIFIER, literal=DO], Token[type=IDENTIFIER, literal=END]], Def[name=name, parameters=[parameter], parameterTypes=[Optional.empty], returnType=Optional.empty, body=[]]</td>
 <td class="success">testDefStmt(String, Object, Object)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -145,20 +145,20 @@
 <tr>
 <td class="success">[1] For, [Token[type=IDENTIFIER, literal=FOR], Token[type=IDENTIFIER, literal=name], Token[type=IDENTIFIER, literal=IN], Token[type=IDENTIFIER, literal=expr], Token[type=IDENTIFIER, literal=DO], Token[type=IDENTIFIER, literal=stmt], Token[type=OPERATOR, literal=;], Token[type=IDENTIFIER, literal=END]], For[name=name, expression=Variable[name=expr], body=[Expression[expression=Variable[name=stmt]]]]</td>
 <td class="success">testForStmt(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Missing In, [Token[type=IDENTIFIER, literal=FOR], Token[type=IDENTIFIER, literal=name], Token[type=IDENTIFIER, literal=expr], Token[type=IDENTIFIER, literal=DO], Token[type=IDENTIFIER, literal=stmt], Token[type=OPERATOR, literal=;], Token[type=IDENTIFIER, literal=END]], plc.project.parser.ParseException: 
  - @ token Token[type=IDENTIFIER, literal=expr]</td>
 <td class="success">testForStmt(String, Object, Object)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Function, [Token[type=IDENTIFIER, literal=function], Token[type=OPERATOR, literal=(], Token[type=OPERATOR, literal=)]], Function[name=function, arguments=[]]</td>
 <td class="success">testFunctionExpr(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -208,13 +208,13 @@
 <td class="success">[3] Missing Semicolon, [Token[type=IDENTIFIER, literal=LET], Token[type=IDENTIFIER, literal=name], Token[type=OPERATOR, literal==], Token[type=IDENTIFIER, literal=expr]], plc.project.parser.ParseException: 
  - @ token EOF</td>
 <td class="success">testLetStmt(String, Object, Object)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Nil, [Token[type=IDENTIFIER, literal=NIL]], Literal[value=null, class=N/A]</td>
 <td class="success">testLiteralExpr(String, Object, Object)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -226,7 +226,7 @@
 <tr>
 <td class="success">[3] Integer, [Token[type=INTEGER, literal=1]], Literal[value=1, class=BigInteger]</td>
 <td class="success">testLiteralExpr(String, Object, Object)[3]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -244,7 +244,7 @@
 <tr>
 <td class="success">[6] String, [Token[type=STRING, literal=&quot;string&quot;]], Literal[value=string, class=String]</td>
 <td class="success">testLiteralExpr(String, Object, Object)[6]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -263,13 +263,13 @@ World!, class=String]</td>
 <tr>
 <td class="success">[2] Arguments, [Token[type=IDENTIFIER, literal=receiver], Token[type=OPERATOR, literal=.], Token[type=IDENTIFIER, literal=method], Token[type=OPERATOR, literal=(], Token[type=IDENTIFIER, literal=first], Token[type=OPERATOR, literal=,], Token[type=IDENTIFIER, literal=second], Token[type=OPERATOR, literal=,], Token[type=IDENTIFIER, literal=third], Token[type=OPERATOR, literal=)]], Method[receiver=Variable[name=receiver], name=method, arguments=[Variable[name=first], Variable[name=second], Variable[name=third]]]</td>
 <td class="success">testMethodExpr(String, Object, Method)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Field, [Token[type=IDENTIFIER, literal=OBJECT], Token[type=IDENTIFIER, literal=DO], Token[type=IDENTIFIER, literal=LET], Token[type=IDENTIFIER, literal=field], Token[type=OPERATOR, literal=;], Token[type=IDENTIFIER, literal=END]], ObjectExpr[name=Optional.empty, fields=[Let[name=field, type=Optional.empty, value=Optional.empty]], methods=[]]</td>
 <td class="success">testObjectExpr(String, Object, ObjectExpr)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -303,7 +303,7 @@ END
 <tr>
 <td class="success">[1] Return Expr, [Token[type=IDENTIFIER, literal=RETURN], Token[type=IDENTIFIER, literal=expr], Token[type=OPERATOR, literal=;]], Return[value=Optional[Variable[name=expr]]]</td>
 <td class="success">testReturnStmt(String, Object, Object)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -340,7 +340,7 @@ END
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Apr 12, 2026, 6:59:01 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at May 1, 2026, 12:49:52 AM</p>
 </div>
 </div>
 </body>

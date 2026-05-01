@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">0.053s</div>
+<div class="counter">0.051s</div>
 <p>duration</p>
 </div>
 </td>
@@ -78,7 +78,7 @@
 <tr>
 <td class="success">[1] Literal, Source[statements=[Assignment[expression=Literal[value=literal, class=String], value=Literal[value=value, class=String]]]], plc.project.analyzer.AnalyzeException: unused</td>
 <td class="success">testAssignmentStmt(String, Object, Object)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -96,7 +96,7 @@
 <tr>
 <td class="success">[1] Op+ Integer, Binary[operator=+, left=Literal[value=1, class=BigInteger], right=Literal[value=2, class=BigInteger]], Primitive[name=Integer]</td>
 <td class="success">testBinaryExpr(String, Object, Object)[1]</td>
-<td class="success">0.022s</td>
+<td class="success">0.023s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -114,7 +114,7 @@
 <tr>
 <td class="success">[4] Op+ Dynamic Left, Binary[operator=+, left=Variable[name=dynamic], right=Literal[value=1, class=BigInteger]], Primitive[name=Integer]</td>
 <td class="success">testBinaryExpr(String, Object, Object)[4]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -144,25 +144,25 @@
 <tr>
 <td class="success">[1] Returns, Source[statements=[Def[name=name, parameters=[], parameterTypes=[], returnType=Optional[Boolean], body=[Return[value=Optional[Literal[value=true, class=Boolean]]]]]]], Function[parameters=[], returns=Primitive[name=Boolean]]</td>
 <td class="success">testContextReturns(String, Object, Object)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Missing Returns, Source[statements=[Def[name=name, parameters=[], parameterTypes=[], returnType=Optional[Boolean], body=[If[condition=Literal[value=true, class=Boolean], thenBody=[Return[value=Optional[Literal[value=true, class=Boolean]]]], elseBody=[]]]]]], plc.project.analyzer.AnalyzeException: unused</td>
 <td class="success">testContextReturns(String, Object, Object)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Uninitialized, Source[statements=[Let[name=name, type=Optional[Nil], value=Optional.empty], Expression[expression=Variable[name=name]]]], plc.project.analyzer.AnalyzeException: unused</td>
 <td class="success">testContextUninitialized(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Initialized, Source[statements=[Let[name=name, type=Optional[Nil], value=Optional.empty], Assignment[expression=Variable[name=name], value=Literal[value=null, class=N/A]], Expression[expression=Variable[name=name]]]], Primitive[name=Nil]</td>
 <td class="success">testContextUninitialized(String, Object, Object)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -192,13 +192,13 @@
 <tr>
 <td class="success">[3] Nil Return Type, Source[statements=[Def[name=name, parameters=[], parameterTypes=[], returnType=Optional[Nil], body=[]], Expression[expression=Function[name=name, arguments=[]]]]], Primitive[name=Nil]</td>
 <td class="success">testDefStmt(String, Object, Object)[3]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Literal, Source[statements=[Expression[expression=Literal[value=literal, class=String]]]], Primitive[name=String]</td>
 <td class="success">testExpressionStmt(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -210,13 +210,13 @@
 <tr>
 <td class="success">[1] For, Source[statements=[For[name=element, expression=Function[name=range, arguments=[Literal[value=1, class=BigInteger], Literal[value=5, class=BigInteger]]], body=[Expression[expression=Variable[name=element]]]]]], Primitive[name=Nil]</td>
 <td class="success">testForStmt(String, Object, Object)[1]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] Function, Function[name=function, arguments=[]], Primitive[name=Nil]</td>
 <td class="success">testFunctionExpr(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -234,19 +234,19 @@
 <tr>
 <td class="success">[1] Group, Group[expression=Literal[value=expr, class=String]], Primitive[name=String]</td>
 <td class="success">testGroupExpr(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[1] If, Source[statements=[If[condition=Literal[value=true, class=Boolean], thenBody=[], elseBody=[]]]], Primitive[name=Dynamic]</td>
 <td class="success">testIfStmt(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[2] Condition Type Invalid, Source[statements=[If[condition=Literal[value=true, class=String], thenBody=[], elseBody=[]]]], plc.project.analyzer.AnalyzeException: unused</td>
 <td class="success">testIfStmt(String, Object, Object)[2]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -258,7 +258,7 @@
 <tr>
 <td class="success">[10] Equatable Supertype, Primitive[name=Any], Primitive[name=Equatable], false</td>
 <td class="success">testIsSubtypeOf(String, Type, Type, boolean)[10]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -378,7 +378,7 @@
 <tr>
 <td class="success">[3] String, Literal[value=string, class=String], Primitive[name=String]</td>
 <td class="success">testLiteralExpr(String, Object, Object)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -396,13 +396,13 @@
 <tr>
 <td class="success">[2] Field, Property[receiver=ObjectExpr[name=Optional.empty, fields=[Let[name=field, type=Optional.empty, value=Optional[Literal[value=value, class=String]]]], methods=[]], name=field], Primitive[name=String]</td>
 <td class="success">testObjectExpr(String, Object, Object)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">[3] Method, Method[receiver=ObjectExpr[name=Optional.empty, fields=[], methods=[Def[name=method, parameters=[], parameterTypes=[], returnType=Optional[Nil], body=[]]]], name=method, arguments=[]], Primitive[name=Nil]</td>
 <td class="success">testObjectExpr(String, Object, Object)[3]</td>
-<td class="success">0s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -412,7 +412,7 @@ END
 main();
 , Primitive[name=Dynamic]</td>
 <td class="success">testProgram(String, Object, Object)[1]</td>
-<td class="success">0.005s</td>
+<td class="success">0.006s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -424,7 +424,7 @@ main();
 <tr>
 <td class="success">[2] Dynamic, Property[receiver=Variable[name=dynamic], name=property], Primitive[name=Dynamic]</td>
 <td class="success">testPropertyExpr(String, Object, Object)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -436,7 +436,7 @@ main();
 <tr>
 <td class="success">[1] Inside Function, Source[statements=[Def[name=name, parameters=[], parameterTypes=[], returnType=Optional[String], body=[Return[value=Optional[Literal[value=value, class=String]]]]], Expression[expression=Function[name=name, arguments=[]]]]], Primitive[name=String]</td>
 <td class="success">testReturnStmt(String, Object, Object)[1]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -454,7 +454,7 @@ main();
 <tr>
 <td class="success">[2] Function, Source[statements=[Expression[expression=Function[name=function_any, arguments=[Literal[value=value, class=String]]]]]], Primitive[name=Any]</td>
 <td class="success">testSource(String, Object, Object)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -479,7 +479,7 @@ main();
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.2.1</a> at Apr 12, 2026, 6:59:01 PM</p>
+<a href="https://www.gradle.org">Gradle 9.2.1</a> at May 1, 2026, 12:49:52 AM</p>
 </div>
 </div>
 </body>
